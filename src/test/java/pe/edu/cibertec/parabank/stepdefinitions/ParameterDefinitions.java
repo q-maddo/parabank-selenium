@@ -7,6 +7,8 @@ import net.serenitybdd.screenplay.actors.OnStage;
 import pe.edu.cibertec.parabank.models.Cliente;
 import pe.edu.cibertec.parabank.utils.DatosDePrueba;
 
+import pe.edu.cibertec.parabank.models.Pago;
+
 import java.util.Map;
 
 public class ParameterDefinitions {
@@ -36,5 +38,13 @@ public class ParameterDefinitions {
                 fila.get("clave"),
                 fila.get("confirmacion")
         );
+    }
+
+    @DataTableType
+    public Pago pago(Map<String, String> fila) {
+        return new Pago(
+                fila.get("beneficiario"), fila.get("direccion"), fila.get("ciudad"),
+                fila.get("estado"), fila.get("codigoPostal"), fila.get("telefono"),
+                fila.get("cuenta"), fila.get("verificacion"), fila.get("monto"));
     }
 }
